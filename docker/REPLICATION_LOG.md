@@ -63,7 +63,8 @@ The upstream TrialRunner log files (`log_*evals.dat`, `weights.dat`, `temperatur
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2018/repos/Breakend__SocraticSwarm
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Breakend__SocraticSwarm.git
+cd Breakend__SocraticSwarm
 docker build --progress=plain -t osrr/breakend__socraticswarm:demo .
 docker run --rm --name osrr_socswarm osrr/breakend__socraticswarm:demo
 # options: /opt/swarm/run_demo.sh --trials N --time SEC --agents N --seed S --dt DT --verbose
