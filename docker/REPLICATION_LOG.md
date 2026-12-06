@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/build.sh, docker/run_demo.sh, docker/unity_shim/UnityEngine.cs, docker/harness/Harness.cs
 base_image: mono:6.12
-gpu_required: no
+gpu_required: "no"
 data: synthetic
 demo: Upstream Assets/Scripts compiled unchanged with Mono against a headless UnityEngine shim; harness rebuilds Main.unity scene and runs TrialRunner (10 UAV agents, decentralized DE receding-horizon control + auction tile search, ASA cost-weight adaptation) for 5 trials x 200 s
 run_command: docker build --progress=plain -t osrr/breakend__socraticswarm:demo . && docker run --rm --name osrr_socswarm osrr/breakend__socraticswarm:demo
 result: partial
-result_detail: 5 trials, 10 agents: 384/384 tiles searched in 85.8-148.9 s sim (last trial 383/384 at 200 s timeout), 0-2 collisions, best eval 42.89, ASA weight logs written; RESULT: PASS (90 s wall, CPU) (reviewer: partial because Unity was replaced by a custom UnityEngine stand-in with flat terrain and a 5 m proximity collision rule, so the paper's numbers are not comparable)
+result_detail: "5 trials, 10 agents: 384/384 tiles searched in 85.8-148.9 s sim (last trial 383/384 at 200 s timeout), 0-2 collisions, best eval 42.89, ASA weight logs written; RESULT: PASS (90 s wall, CPU) (reviewer: partial because Unity was replaced by a custom UnityEngine stand-in with flat terrain and a 5 m proximity collision rule, so the paper's numbers are not comparable)"
 fixes: Unity Editor replaced by a minimal UnityEngine shim (math, no-op rendering, flat-terrain raycast, Start/Update/Destroy loop); harness recreates Main.unity scene objects and a proximity/ground collision model; GUI/editor/network scripts and unused rigid-body flight controller excluded from compilation
 image_size: 788 MB
 build_minutes: 1
 work_minutes: 30
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
